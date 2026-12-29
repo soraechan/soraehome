@@ -1,0 +1,251 @@
+// Only style the Sorae Home component. Never override global forum controls.
+.sorae-home {
+  --sh-blue: #3485b4;
+  --sh-green: #368a69;
+  --sh-gold: #b48745;
+  display: grid;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  text-align: left;
+  color: var(--primary);
+  line-height: 1.4;
+  font-size: 1rem;
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  // If only the events section is enabled but no data arrived, take no space.
+  &:not(:has(.sorae-home__shortcuts, .sorae-home__events)) {
+    display: none;
+  }
+
+  &__shortcuts, &__event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  &__shortcut:only-child, &__event:only-child {
+    grid-column: 1 / -1;
+  }
+
+  &__shortcut, &__event {
+    --sh-accent: var(--sh-blue);
+    border: 1px solid var(--primary-low-mid);
+    border-color: color-mix(in srgb, var(--sh-accent) 45%, var(--primary-low));
+    border-radius: 0.65rem;
+    background: var(--primary-very-low);
+    background: color-mix(in srgb, var(--secondary) 92%, var(--sh-accent));
+    color: var(--primary);
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color 120ms ease, background-color 120ms ease;
+
+    &:hover, &:focus-visible {
+      color: var(--primary);
+      border-color: var(--sh-accent);
+      background: color-mix(in srgb, var(--secondary) 86%, var(--sh-accent));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+  }
+
+  &__shortcut {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 68px;
+    padding: 0.6rem 0.7rem;
+
+    &--manager {
+      --sh-accent: var(--sh-green);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    flex: 0 0 36px;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-low);
+    background: color-mix(in srgb, var(--secondary) 80%, var(--sh-accent));
+    border-radius: 0.55rem;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  &__shortcut-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 0.12rem;
+
+    strong {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      color: color-mix(in srgb, var(--primary) 72%, var(--sh-accent));
+      overflow-wrap: break-word;
+    }
+
+    > span {
+      font-size: 0.78rem;
+      color: var(--primary-medium);
+      overflow-wrap: break-word;
+    }
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--primary-medium);
+  }
+
+  &__events {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  &__events-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+  }
+
+  &__all {
+    color: var(--tertiary);
+    font-size: 0.82rem;
+    font-weight: 550;
+    text-decoration: none;
+    padding: 0.2rem 0;
+    &:hover { text-decoration: underline; }
+  }
+
+  &__event {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.65rem 0.75rem;
+
+    &[data-running="true"] {
+      --sh-accent: var(--sh-green);
+    }
+  }
+
+  &__status {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 0.35rem;
+    background: var(--primary-low);
+    background: color-mix(in srgb, var(--secondary) 81%, var(--sh-accent));
+    color: var(--primary);
+    color: color-mix(in srgb, var(--primary) 65%, var(--sh-accent));
+    font-size: 0.72rem;
+    font-weight: 650;
+    padding: 0.15rem 0.4rem;
+    margin-bottom: 0.15rem;
+  }
+
+  &__dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sh-accent);
+  }
+
+  &__event-title {
+    font-size: 0.94rem;
+    font-weight: 650;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+  }
+
+  &__meta, &__metrics {
+    font-size: 0.78rem;
+    color: var(--primary-medium);
+    overflow-wrap: anywhere;
+  }
+
+  &__metrics {
+    margin-top: 0.1rem;
+    color: var(--primary);
+  }
+
+  &__event-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    color: color-mix(in srgb, var(--primary) 55%, var(--sh-accent));
+  }
+
+  @media (max-width: 600px) {
+    margin: 0.55rem 0 0.75rem;
+    gap: 0.55rem;
+
+    &__event-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+
+    &__shortcut {
+      min-height: 78px;
+      padding: 0.55rem 0.5rem;
+      gap: 0.35rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__icon {
+      flex: 0 0 27px;
+      width: 27px;
+      height: 27px;
+      font-size: 1.05rem;
+      border-radius: 0.4rem;
+    }
+
+    &__shortcut-text {
+      width: 100%;
+      strong { font-size: 0.88rem; }
+      > span { font-size: 0.72rem; }
+    }
+
+    &__chevron { display: none; }
+
+    &__event { padding: 0.55rem 0.65rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__shortcut, &__event { transition: none; }
+  }
+}

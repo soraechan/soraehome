@@ -1,0 +1,41 @@
+enabled:
+  default: true
+  description:
+    en: "Enable SORAE HOME."
+    vi: "Bật khu vực SORAE HOME."
+position:
+  type: enum
+  default: "welcome_banner"
+  choices:
+    - "welcome_banner"
+    - "discovery_top"
+  description:
+    en: "Choose welcome_banner (below the search box) or discovery_top (alternative if the welcome banner does not support the outlet). Reload after changing."
+    vi: "Chọn welcome_banner (dưới ô tìm kiếm) hoặc discovery_top (vị trí thay thế nếu banner không hỗ trợ). Tải lại trang sau khi đổi."
+show_live_shortcut:
+  default: true
+  description:
+    en: "Show the Sorae Live shortcut."
+    vi: "Hiển thị nút Sorae Trực Tiếp."
+show_manager_shortcut:
+  default: true
+  description:
+    en: "Show the pond management shortcut."
+    vi: "Hiển thị nút Quản lý hồ câu."
+show_events:
+  default: true
+  description:
+    en: "Show public running and upcoming programs."
+    vi: "Hiển thị giải đấu và sự kiện công khai đang/sắp diễn ra."
+event_limit:
+  default: 2
+  min: 1
+  max: 3
+  description:
+    en: "Maximum number of programs displayed."
+    vi: "Số giải/sự kiện tối đa (1–3)."
+manager_intro_path:
+  default: "/g/chu-ho-cau"
+  description:
+    en: "Local group or introduction topic URL for visitors without management permission."
+    vi: "Đường dẫn nội bộ tới nhóm Chủ hồ câu hoặc bài giới thiệu cho khách chưa có quyền (ví dụ /g/chu-ho-cau)."
