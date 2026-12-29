@@ -10,8 +10,8 @@ position:
     - "welcome_banner"
     - "discovery_top"
   description:
-    en: "Choose welcome_banner (below the search box) or discovery_top (alternative if the welcome banner does not support the outlet). Reload after changing."
-    vi: "Chọn welcome_banner (dưới ô tìm kiếm) hoặc discovery_top (vị trí thay thế nếu banner không hỗ trợ). Tải lại trang sau khi đổi."
+    en: "Desktop only: welcome_banner (below the search box) or discovery_top (alternative). Mobile uses its own position above the main content. Reload after changing."
+    vi: "Chỉ desktop: welcome_banner (dưới ô tìm kiếm) hoặc discovery_top (vị trí thay thế). Mobile tự hiển thị phía trên nội dung chính. Tải lại trang sau khi đổi."
 show_live_shortcut:
   default: true
   description:
@@ -20,8 +20,8 @@ show_live_shortcut:
 show_manager_shortcut:
   default: true
   description:
-    en: "Show the pond management shortcut."
-    vi: "Hiển thị nút Quản lý hồ câu."
+    en: "Show the pond management shortcut. On mobile, only users authorized by the Manager plugin can see it."
+    vi: "Hiển thị nút Quản lý hồ câu. Trên mobile chỉ hiện với tài khoản được plugin Manager cấp quyền."
 show_events:
   default: true
   description:

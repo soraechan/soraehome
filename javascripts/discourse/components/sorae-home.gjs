@@ -12,6 +12,8 @@ import {
   MANAGER_PATH,
 } from "../lib/sorae-home-data";
 
+import { isActivePlacement, showManagerShortcut } from "../lib/sorae-home-layout";
+
 const REFRESH_MS = 120_000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -101,11 +103,17 @@ class PublicEvents extends Component {
 
 export default class SoraeHome extends Component {
   @service router;
+  @service site;
   @service siteSettings;
   @service currentUser;
 
+  get mobile() {
+    return this.site.mobileView;
+  }
+
   get home() {
-    return isHomePath(this.router.currentURL, getURL("/"));
+    return isActivePlacement(this.args.placement, this.mobile) &&
+      isHomePath(this.router.currentURL, getURL("/"));
   }
 
   get liveEnabled() {
@@ -121,7 +129,12 @@ export default class SoraeHome extends Component {
   }
 
   get showManager() {
-    return settings.show_manager_shortcut && this.managerEnabled;
+    return showManagerShortcut({
+      enabled: settings.show_manager_shortcut,
+      managerEnabled: this.managerEnabled,
+      mobile: this.mobile,
+      managerAllowed: this.managerAllowed,
+    });
   }
 
   get showEvents() {
@@ -157,15 +170,20 @@ export default class SoraeHome extends Component {
   <template>
     {{#if this.home}}
       {{#if this.anySection}}
-        <section class="sorae-home" aria-label="Sorae Home">
+        <section class={{if this.mobile "sorae-home sorae-home--mobile" "sorae-home"}} aria-label="Sorae Home">
           {{#if this.showShortcuts}}
             <nav class="sorae-home__shortcuts" aria-label="Công cụ Sorae">
               {{#if this.showLive}}
                 <a class="sorae-home__shortcut sorae-home__shortcut--live" href={{this.liveURL}}>
                   <span class="sorae-home__icon" aria-hidden="true">🏆</span>
                   <span class="sorae-home__shortcut-text">
-                    <strong>Sorae Trực Tiếp</strong>
-                    <span>Giải đấu &amp; sự kiện câu cá</span>
+                    {{#if this.mobile}}
+                      <strong>Giải đấu</strong>
+                      <span>Theo dõi trực tiếp</span>
+                    {{else}}
+                      <strong>Sorae Trực Tiếp</strong>
+                      <span>Giải đấu &amp; sự kiện câu cá</span>
+                    {{/if}}
                   </span>
                   <span class="sorae-home__chevron" aria-hidden="true">›</span>
                 </a>
