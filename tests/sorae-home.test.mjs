@@ -39,7 +39,7 @@ function mockFetch(pages, calls) {
 test("limits, home-only paths and subfolder support", () => {
   assert.equal(eventLimit(2), 2);
   assert.equal(eventLimit("3"), 3);
-  assert.equal(eventLimit(100), 3);
+  assert.equal(eventLimit(100), 4);
   assert.equal(eventLimit(0), 2);
   assert.equal(eventLimit(NaN), 2);
   for (const path of ["/", "/categories", "/latest?order=created", "/forum/categories"]) {
@@ -176,4 +176,16 @@ test("aborted requests do not call the API", async () => {
   const calls = [];
   await assert.rejects(loadPublicEvents({ fetcher: mockFetch({}, calls), signal: controller.signal }));
   assert.equal(calls.length, 0);
+});
+
+test("compact dates and public image / award flags", () => {
+ const row = {...base, event_logo:{url:"https://cdn.example.org/fish.jpg"}, preview_awards:[{title:"Cá lớn",seat:2,weight_grams:5000}],display:{...flags,awards:true}};
+ const card=toPublicCard(row,NOW);
+ assert.equal(card.startLabel,"29/12 · 13:00");
+ assert.equal(card.endLabel,"29/12 · 18:00");
+ assert.equal(card.image,row.event_logo.url);
+ assert.equal(card.award.seat,2);
+ const hidden=toPublicCard({...row,display:{}},NOW);
+ assert.equal(hidden.image,null);assert.equal(hidden.award,null);assert.equal(hidden.startLabel,null);
+ assert.equal(toPublicCard({...row,event_logo:{url:"javascript:alert(1)"}},NOW).image,null);
 });

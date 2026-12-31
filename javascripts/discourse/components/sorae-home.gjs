@@ -85,13 +85,18 @@ class PublicEvents extends Component {
         <div class="sorae-home__event-grid">
           {{#each this.cards as |card|}}
             <a class="sorae-home__event" data-running={{if card.running "true" "false"}} href={{card.url}}>
-              <span class="sorae-home__status">
-                <span class="sorae-home__dot" aria-hidden="true"></span>{{card.statusLabel}}
-              </span>
-              <strong class="sorae-home__event-title">{{card.title}}</strong>
-              {{#if card.pond}}<span class="sorae-home__meta"><span aria-hidden="true">📍</span> {{card.pond}}</span>{{/if}}
-              {{#if card.date}}<span class="sorae-home__meta"><span aria-hidden="true">📅</span> {{card.date}}</span>{{/if}}
-              {{#if card.metrics}}<span class="sorae-home__metrics">{{card.metrics}}</span>{{/if}}
+              <span class="sorae-home__event-media">{{#if card.image}}<img src={{card.image}} alt="" loading="lazy" />{{else}}<span aria-hidden="true">🏆</span>{{/if}}</span>
+              <div class="sorae-home__event-identity">
+                <span class="sorae-home__status"><span class="sorae-home__dot" aria-hidden="true"></span>{{card.statusLabel}}</span>
+                <strong class="sorae-home__event-title">{{card.title}}</strong>
+                {{#if card.pond}}<span class="sorae-home__meta">📍 {{card.pond}}</span>{{/if}}
+              </div>
+              <div class="sorae-home__event-data">
+                {{#if card.startLabel}}<span class="sorae-home__meta">Bắt đầu · <b>{{card.startLabel}}</b></span>{{/if}}
+                {{#if card.endLabel}}<span class="sorae-home__meta">Kết thúc · <b>{{card.endLabel}}</b></span>{{/if}}
+                {{#if card.metrics}}<span class="sorae-home__metrics">{{card.metrics}}</span>{{/if}}
+                {{#if card.award}}<span class="sorae-home__meta">🏅 {{card.award.title}} · Ô {{card.award.seat}} {{card.award.metric}}</span>{{/if}}
+              </div>
               <span class="sorae-home__event-action">{{card.actionLabel}} <span aria-hidden="true">›</span></span>
             </a>
           {{/each}}

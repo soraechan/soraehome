@@ -9,7 +9,7 @@ export const MAX_PAGES_PER_STATUS = 2;
 
 export function eventLimit(value) {
   const n = Number(value);
-  return Number.isFinite(n) && n > 0 ? Math.max(1, Math.min(3, Math.floor(n))) : 2;
+  return Number.isFinite(n) && n > 0 ? Math.max(1, Math.min(4, Math.floor(n))) : 2;
 }
 
 export function isHomePath(url, root = "/") {
@@ -64,6 +64,17 @@ function isoTime(value) {
   return /(?:Z|[+-]\d\d:\d\d)$/i.test(value) ? Date.parse(value) : NaN;
 }
 
+function shortSchedule(value) {
+  if (!Number.isFinite(value)) return null;
+  const parts = new Intl.DateTimeFormat("vi-VN", {timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(value);
+  const get = type => parts.find(p => p.type === type)?.value;
+  return get("day") + "/" + get("month") + " · " + get("hour") + ":" + get("minute");
+}
+function publicPhoto(value) {
+  if (typeof value !== "string" || !value.trim() || /[\\\u0000- ]/.test(value)) return null;
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  try { const u = new URL(value); return u.protocol === "https:" && !u.username && !u.password ? value : null; } catch { return null; }
+}
 export function toPublicCard(row, now) {
   if (
     !row ||
@@ -127,6 +138,10 @@ export function toPublicCard(row, now) {
     path,
     pond: flags.identity === true ? stringValue(row.pond_name) : null,
     date: schedule ? stringValue(row.starts_label) : null,
+    startLabel: shortSchedule(starts),
+    endLabel: shortSchedule(ends),
+    image: flags.identity === true ? publicPhoto(row.event_logo?.url) || publicPhoto(row.pond_logo?.url) : null,
+    award: running && flags.awards === true && Array.isArray(row.preview_awards) ? row.preview_awards.filter(a=>stringValue(a?.title) && Number.isSafeInteger(a.seat) && a.seat>0).slice(0,1).map(a=>({title: a.title, seat:a.seat, metric:a.kind==="most" && count(a.fish_count)!==null ? a.fish_count+" cá" : count(a.weight_grams)!==null ? (a.weight_grams/1000).toLocaleString("vi-VN")+" kg" : null}))[0] || null : null,
     starts: Number.isFinite(starts) ? starts : null,
     running,
     statusLabel: running ? "Đang diễn ra" :
